@@ -4,85 +4,133 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ยายจันทร์ Premium — Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
 <style>
+  /* Admin = เครื่องมือหลังบ้าน: เทา-ขาวเรียบ ตัวหนังสืออ่านง่าย สีมีไว้บอกสถานะเท่านั้น (ไม่ใช้สีแบรนด์ของหน้าผู้ใช้) */
   :root{
-    --pink:#d23283; --pink-dark:#a4256a; --white:#fff; --dark:#222222;
-    --light-pink:#fceaf4; --grey:#6b6b76; --line:#ece5ea;
-    --ok:#1f9d55; --warn:#d99a2b; --danger:#d23232;
-    --font: 'Segoe UI', -apple-system, "Noto Sans Thai", sans-serif;
+    --bg:#F5F6F8; --surface:#FFFFFF; --text:#1B2130; --muted:#5C6475; --line:#E0E4EB; --line-strong:#C7CDD8;
+    --accent:#2F5D8A; --accent-deep:#244A6E; --accent-soft:#E8EFF6;
+    --ok:#1B7A4D; --ok-soft:#E3F3EB; --warn:#8F5A00; --warn-soft:#FFF1D4; --danger:#B3302A; --danger-soft:#FBE9E7;
+    --font:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --radius:8px;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:var(--font);background:var(--light-pink);color:var(--dark);}
-  header{background:var(--white);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-  header h1{font-size:17px;margin:0;color:var(--pink-dark);letter-spacing:.2px}
-  header .badge{font-size:11px;background:var(--light-pink);color:var(--pink-dark);padding:3px 10px;border-radius:99px;margin-left:8px;font-weight:600}
-  #logout{border:none;background:transparent;color:var(--grey);font-size:13px;cursor:pointer}
-  main{max-width:1080px;margin:0 auto;padding:24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
-  .card{background:var(--white);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
-  .card .num{font-size:26px;font-weight:700;color:var(--dark)}
-  .card .label{font-size:12.5px;color:var(--grey);margin-top:2px}
-  .card.pink .num{color:var(--pink)}
-  section{margin-bottom:32px}
-  section h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  section h2 .count{background:var(--light-pink);color:var(--pink-dark);font-size:11px;padding:2px 8px;border-radius:99px;text-transform:none;letter-spacing:0}
-  .review{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-  .review .meta{font-size:13px;color:var(--grey);line-height:1.7}
-  .review .ref{font-weight:700;color:var(--pink-dark);font-size:14px}
-  .review .amount{font-weight:700;font-size:15px}
-  /* เทียบชื่อเจ้าของบัญชี (LINE) กับชื่อผู้โอนที่อ่านได้จากสลิป — จุดสำคัญที่สุดของการตรวจสอบ ต้องเด่นกว่าข้อมูลอื่นในการ์ด */
-  .namecheck{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px}
-  .namecheck .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-  .namecheck .row b{color:var(--dark)}
-  .namecheck.mismatch{background:#fdecec;border-color:var(--danger)}
-  .namecheck.mismatch .row b{color:var(--danger)}
-  .namecheck .flag{display:inline-flex;align-items:center;gap:5px;color:var(--danger);font-weight:700;font-size:12px;margin-top:4px}
-  .namecheck .ok{display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:700;font-size:12px;margin-top:4px}
-  .review .slip-link{font-size:12.5px;color:var(--pink-dark);text-decoration:none;font-weight:600}
-  .review .slip-link:hover{text-decoration:underline}
-  .actions{display:flex;gap:8px}
-  button.approve, button.reject{border:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
-  button.approve{background:var(--pink);color:#fff}
-  button.approve:hover{background:var(--pink-dark)}
-  button.reject{background:#fff;color:var(--danger);border:1px solid var(--danger)}
-  button.reject:hover{background:#fdecec}
-  .empty{color:var(--grey);font-size:13.5px;padding:20px;text-align:center;background:#fff;border-radius:14px;border:1px dashed var(--line)}
-  .log{font-size:12.5px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--grey);display:flex;justify-content:space-between;gap:12px}
-  .log b{color:var(--dark)}
-  #loginWrap{max-width:340px;margin:80px auto;background:#fff;border-radius:16px;padding:28px;border:1px solid var(--line)}
-  #loginWrap h1{font-size:18px;color:var(--pink-dark);margin-top:0}
-  #loginWrap input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;font-size:14px}
-  #loginWrap button{width:100%;padding:10px;border-radius:8px;border:none;background:var(--pink);color:#fff;font-weight:600;cursor:pointer}
-  #loginErr{color:var(--danger);font-size:12.5px;min-height:16px}
+  body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   [hidden]{display:none !important}
-  /* แท็บสลับหมวด — ลดความรกของหน้าเดิมที่โชว์ทุกส่วนพร้อมกันยาวเป็นหน้ากระดาษ */
-  .tabs{display:flex;gap:6px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-  .tab{border:none;background:transparent;padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-  .tab.active{color:var(--pink-dark);border-bottom-color:var(--pink)}
+
+  header{background:var(--surface);border-bottom:1px solid var(--line);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+  header h1{font-size:15px;margin:0;font-weight:600;display:flex;align-items:center;gap:10px}
+  header .badge{font-size:12px;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:0 8px;border-radius:99px}
+  #logout{border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius);cursor:pointer}
+  #logout:hover{background:var(--bg)}
+  main{max-width:1080px;margin:0 auto;padding:24px}
+
+  /* ตัวเลขภาพรวม: แถบเดียวคั่นด้วยเส้น แทนการ์ดแยกทีละใบ */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
+  .grid:empty{display:none}
+  .card{padding:14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+  .card .num{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+  .card .label{font-size:13px;color:var(--muted);margin-top:2px}
+  .card.highlight .num{color:var(--accent)}
+
+  .tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tab{border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
   .tabpanel[hidden]{display:none}
-  /* ตารางรายชื่อ Premium — แถวเดียวจบ เห็นชื่อ วันหมดอายุ ปุ่มยกเลิก ไม่ต้องเดา userId เอง */
-  table.plist{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  table.plist th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);padding:10px 14px;background:#faf5f8;border-bottom:1px solid var(--line)}
-  table.plist td{padding:12px 14px;font-size:13.5px;border-bottom:1px solid var(--line);vertical-align:middle}
-  table.plist tr:last-child td{border-bottom:none}
-  table.plist .name{font-weight:600;color:var(--dark)}
-  table.plist .uid{font-size:11px;color:var(--grey);font-family:monospace}
+
+  section{margin-bottom:28px}
+  section h2{font-size:15px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  section h2 .count{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:500;padding:0 8px;border-radius:99px}
+
+  /* คิวตรวจสลิป: เทียบชื่อเจ้าของบัญชีกับชื่อผู้โอนคือจุดตัดสินใจหลัก ต้องเด่นสุดในรายการ */
+  .review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .review .meta{font-size:13px;color:var(--muted);line-height:1.7}
+  .review .ref{font-weight:600;color:var(--text);font-size:13.5px;font-family:var(--mono)}
+  .review .amount{color:var(--text);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+  .namecheck{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin:8px 0;font-size:13px}
+  .namecheck .row{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+  .namecheck .row b{font-weight:600}
+  .namecheck.mismatch{background:var(--danger-soft);border-color:var(--danger);border-left-width:4px}
+  .namecheck.mismatch .row b{color:var(--danger)}
+  .namecheck .flag,.namecheck .ok{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12.5px;margin-top:4px}
+  .namecheck .flag::before,.namecheck .ok::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .namecheck .flag{color:var(--danger)}
+  .namecheck .ok{color:var(--ok)}
+  .review .slip-link{font-size:13px;color:var(--accent);text-decoration:none;font-weight:500}
+  .review .slip-link:hover{text-decoration:underline}
+
+  .actions{display:flex;gap:8px}
+  button.approve,button.reject{font:inherit;font-size:13px;font-weight:600;padding:8px 16px;min-height:36px;border-radius:var(--radius);cursor:pointer;border:1px solid transparent}
+  button.approve{background:var(--accent);color:#fff}
+  button.approve:hover{background:var(--accent-deep)}
+  button.reject{background:var(--surface);color:var(--danger);border-color:var(--danger)}
+  button.reject:hover{background:var(--danger-soft)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  /* ปุ่มจำนวนวันที่ตั้งไว้ล่วงหน้า ไม่ใช่การกระทำอันตราย จึงไม่ใช้สีแดง */
+  .reject.grant-preset{color:var(--text);border-color:var(--line-strong);font-weight:500;padding:4px 12px;min-height:32px}
+  .reject.grant-preset:hover{background:var(--bg)}
+
+  .empty{color:var(--muted);font-size:14px;padding:28px 20px;text-align:center;background:var(--surface);border-radius:var(--radius);border:1px solid var(--line)}
+  .log{font-size:13px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+  .log b{color:var(--text);font-weight:600}
+
+  #premiumList{overflow-x:auto}
+  table.plist{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table.plist th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+  table.plist td{padding:12px 14px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.plist tr:last-child td{border-bottom:0}
+  table.plist tbody tr:hover td{background:#FAFBFC}
+  table.plist .name{font-weight:600}
+  table.plist .uid{font-size:12px;color:var(--muted);font-family:var(--mono)}
   table.plist .soon{color:var(--warn);font-weight:600}
-  .searchBox{margin-bottom:14px}
-  .searchBox input{width:100%;max-width:320px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);font-size:13.5px}
-  .lookup{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-  .lookup .row{display:flex;gap:8px}
-  .lookup input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);font-size:14px}
-  .lookup p{margin:10px 0 0;font-size:12.5px;color:var(--grey)}
+
+  .searchBox{margin-bottom:12px}
+  .searchBox input,.lookup input:not([type=checkbox]),#loginWrap input{font:inherit;font-size:14px;padding:8px 12px;min-height:38px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)}
+  .searchBox input{width:100%;max-width:320px}
+  .lookup{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .lookup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .lookup .field{display:flex;flex-direction:column;gap:4px}
+  .lookup .field.grow{flex:1 1 240px}
+  .lookup .field.days{flex:0 0 120px}
+  .lookup .field input{width:100%}
+  .lookup label{font-size:13px;font-weight:500}
+  .lookup .presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .lookup .presets span{font-size:13px;color:var(--muted);margin-right:2px}
+  .lookup .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}
+  .lookup p{margin:10px 0 0;font-size:13px;color:var(--muted)}
+  .lookup p:empty{display:none}
+
+  #loginWrap{max-width:360px;margin:12vh auto 0;background:var(--surface);border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
+  #loginWrap h1{font-size:18px;font-weight:600;margin:0 0 18px}
+  #loginWrap label{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+  #loginWrap input{width:100%;margin-bottom:12px}
+  #loginWrap button{width:100%;min-height:40px;border-radius:var(--radius);border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  #loginWrap button:hover{background:var(--accent-deep)}
+  #loginErr{color:var(--danger);font-size:13px;min-height:20px;margin-bottom:6px}
+
+  @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){
+    header{padding:0 16px}
+    main{padding:16px}
+    .review{flex-direction:column}
+    .actions{width:100%}
+    .actions button{flex:1}
+    .lookup .field.days{flex:1 1 100px}
+  }
 </style>
 </head>
 <body>
 
 <div id="loginWrap">
   <h1>เข้าสู่ระบบผู้ดูแล</h1>
-  <input id="loginUser" placeholder="ชื่อผู้ใช้" autocomplete="username" />
-  <input id="loginPass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" />
-  <div id="loginErr"></div>
+  <label for="loginUser">ชื่อผู้ใช้</label>
+  <input id="loginUser" autocomplete="username" />
+  <label for="loginPass">รหัสผ่าน</label>
+  <input id="loginPass" type="password" autocomplete="current-password" />
+  <div id="loginErr" role="alert"></div>
   <button id="loginBtn">เข้าสู่ระบบ</button>
 </div>
 
@@ -110,18 +158,19 @@
     <section>
       <h2>ให้ Premium แก่ user</h2>
       <div class="lookup">
-        <div class="row" style="flex-wrap:wrap">
-          <input id="grantUserId" placeholder="LINE userId (U...) 33 ตัวอักษร" style="min-width:240px" />
-          <input id="grantDays" type="number" min="1" max="3650" step="1" placeholder="จำนวนวัน" style="max-width:120px;flex:none" />
+        <div class="row">
+          <div class="field grow"><label for="grantUserId">LINE userId</label><input id="grantUserId" placeholder="U... 33 ตัวอักษร" /></div>
+          <div class="field days"><label for="grantDays">จำนวนวัน</label><input id="grantDays" type="number" min="1" max="3650" step="1" placeholder="เช่น 30" /></div>
           <button id="grantBtn" class="approve">ให้ Premium</button>
         </div>
-        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        <div class="presets">
+          <span>เลือกเร็ว</span>
           <button type="button" class="reject grant-preset" data-days="7">7 วัน</button>
           <button type="button" class="reject grant-preset" data-days="30">30 วัน</button>
           <button type="button" class="reject grant-preset" data-days="90">90 วัน</button>
           <button type="button" class="reject grant-preset" data-days="365">365 วัน</button>
         </div>
-        <label style="display:block;margin-top:10px;font-size:12.5px;color:var(--grey)"><input id="grantNotify" type="checkbox" checked /> ส่งข้อความแจ้ง user ทาง LINE</label>
+        <label class="check"><input id="grantNotify" type="checkbox" checked /> ส่งข้อความแจ้ง user ทาง LINE</label>
         <p id="grantResult"></p>
         <p>ถ้า user มี Premium อยู่แล้ว ระบบจะบวกวันต่อจากวันหมดอายุเดิม · userId ดูได้จากแท็บ Audit Log / การใช้โทเค็น</p>
       </div>
@@ -130,8 +179,8 @@
       <h2>ค้นหา user โดยตรง</h2>
       <div class="lookup">
         <div class="row">
-          <input id="cancelUserId" placeholder="LINE userId (เผื่อ user ที่ไม่ active หรือหา displayName ไม่เจอ)" />
-          <button id="checkUserBtn" class="approve" style="background:var(--dark)">ตรวจสอบ</button>
+          <div class="field grow"><label for="cancelUserId">LINE userId</label><input id="cancelUserId" placeholder="ใช้เมื่อ user ไม่ active หรือหา displayName ไม่เจอ" /></div>
+          <button id="checkUserBtn" class="approve">ตรวจสอบ</button>
         </div>
         <p id="cancelUserResult"></p>
       </div>
@@ -189,7 +238,7 @@ document.querySelectorAll('.tab').forEach(btn => btn.onclick = () => {
   document.querySelectorAll('.tabpanel').forEach(p => p.hidden = p.id !== `panel-${btn.dataset.tab}`);
 });
 
-function card(num, label, pink) { return `<div class="card ${pink ? 'pink' : ''}"><div class="num">${num}</div><div class="label">${label}</div></div>`; }
+function card(num, label, pink) { return `<div class="card ${pink ? 'highlight' : ''}"><div class="num">${num}</div><div class="label">${label}</div></div>`; }
 
 async function loadOverview() {
   const d = await api('/api/overview');
@@ -271,18 +320,18 @@ function renderNameCheck(r) {
   const match = namesLikelyMatch(accountName, senderName);
   const cls = match === false ? 'namecheck mismatch' : 'namecheck';
   const flagHtml = match === false
-    ? `<div class="flag">⚠ ชื่อบัญชีกับชื่อผู้โอนดูไม่ตรงกัน — ตรวจสอบก่อนอนุมัติ</div>`
+    ? `<div class="flag">ชื่อบัญชีกับชื่อผู้โอนดูไม่ตรงกัน — ตรวจสอบก่อนอนุมัติ</div>`
     : match === true
-      ? `<div class="ok">✓ ชื่อตรงกับบัญชีที่สมัคร</div>`
-      : `<div style="color:var(--grey);font-size:12px;margin-top:4px">อ่านชื่อได้ไม่ครบ กรุณาตรวจสอบด้วยตาจากรูปสลิปด้านล่าง</div>`;
+      ? `<div class="ok">ชื่อตรงกับบัญชีที่สมัคร</div>`
+      : `<div style="color:var(--muted);font-size:12px;margin-top:4px">อ่านชื่อได้ไม่ครบ กรุณาตรวจสอบด้วยตาจากรูปสลิปด้านล่าง</div>`;
   // รูปสลิปที่แนบมาด้วยเสมอ (ถ้าย่อขนาดสำเร็จ) ให้แอดมินดูเองเป็น fallback เวลา AI อ่านชื่อผิด/อ่านไม่ได้เลย
   // ไม่ใช่แค่โชว์ตอนอ่านชื่อไม่ได้เท่านั้น เพราะ AI อ่านผิดแบบเงียบ ๆ (เช่นสลับชื่อผู้โอน-ผู้รับ) ก็เป็นไปได้เหมือนกัน
   const slipImageHtml = slipImage
     ? `<div style="margin-top:10px">
-        <div style="font-size:11px;color:var(--grey);margin-bottom:4px">รูปสลิปที่ส่งมา (ย่อขนาดแล้ว)</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">รูปสลิปที่ส่งมา (ย่อขนาดแล้ว)</div>
         <a href="${slipImage}" target="_blank" rel="noopener"><img src="${slipImage}" alt="รูปสลิป" style="max-width:220px;max-height:220px;border-radius:8px;border:1px solid var(--line);display:block"></a>
       </div>`
-    : `<div style="font-size:11.5px;color:var(--grey);margin-top:8px">ไม่มีรูปสลิปแนบมา (อาจเป็นรายการเก่าก่อนเพิ่มฟีเจอร์นี้ หรือย่อขนาดไม่สำเร็จ)</div>`;
+    : `<div style="font-size:11.5px;color:var(--muted);margin-top:8px">ไม่มีรูปสลิปแนบมา (อาจเป็นรายการเก่าก่อนเพิ่มฟีเจอร์นี้ หรือย่อขนาดไม่สำเร็จ)</div>`;
   return `<div class="${cls}">
     <div class="row"><span>ชื่อบัญชีที่สมัคร (LINE)</span><b>${esc(accountName) || '(ดึงชื่อไม่ได้)'}</b></div>
     <div class="row"><span>ชื่อผู้โอน (อ่านจากสลิป)</span><b>${esc(senderName) || '(อ่านไม่ได้)'}</b></div>
@@ -296,7 +345,7 @@ async function loadReviews() {
   const d = await api('/api/reviews');
   $('#reviewCount').textContent = d.reviews.length;
   const el = $('#reviews');
-  if (!d.reviews.length) { el.innerHTML = '<div class="empty">ไม่มีรายการรอตรวจสอบ 🎉</div>'; return; }
+  if (!d.reviews.length) { el.innerHTML = '<div class="empty">ไม่มีรายการรอตรวจสอบ</div>'; return; }
   el.innerHTML = d.reviews.map(r => `
     <div class="review" data-ref="${r.transactionReference}">
       <div style="flex:1;min-width:240px">
@@ -339,7 +388,7 @@ $('#checkUserBtn').onclick = async () => {
   try {
     const d = await api(`/api/users/${encodeURIComponent(userId)}`);
     out.innerHTML = d.active
-      ? `<b style="color:var(--pink-dark)">Premium Active</b> · หมดอายุ ${d.expiresAt ?? '-'} · <a href="#" id="cancelFromLookup" style="color:var(--danger)">ยกเลิก Premium นี้</a>`
+      ? `<b style="color:var(--accent)">Premium Active</b> · หมดอายุ ${d.expiresAt ?? '-'} · <a href="#" id="cancelFromLookup" style="color:var(--danger)">ยกเลิก Premium นี้</a>`
       : `ไม่ใช่ Premium (สถานะ: ${d.plan})`;
     const link = $('#cancelFromLookup');
     if (link) link.onclick = async (e) => { e.preventDefault(); await cancelPremium(userId); out.textContent = 'ยกเลิก Premium สำเร็จ'; };
@@ -399,6 +448,3 @@ api('/api/overview').then(showApp).catch(showLogin);
 </script>
 </body>
 </html>
-
-
-
