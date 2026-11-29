@@ -6,38 +6,42 @@
 <title>ข้อความยืนยัน — ยายจันทร์</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,500,0,0" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
   :root{
-    --paper:#F5F0E4;--card:#FFFDFA;--ink:#241E19;--ink-soft:#7A6F62;--line:#E1D8C6;--line-soft:#EEE6D6;
-    --gold:#A87C2E;--gold-soft:#F6ECD3;--gold-deep:#7A5A1E;--gold-shine:#E4C170;
-    --sage:#4B6A58;--sage-soft:#E7EFE8;
-    /* accent* = สีของ "การ์ดตัวอย่าง" ที่กำลังปรับแต่ง เปลี่ยนตามธีมที่ผู้ใช้เลือก (ดู THEMES ใน JS) — คนละเรื่องกับสีของหน้าเว็บนี้เอง (gold/ink) โดยตั้งใจ ห้ามรวมเป็นตัวเดียวกัน */
+    /* "บิลเล่ม": หมึกคาร์บอนสีน้ำเงิน (brand) เป็นสีของหน้าเว็บ */
+    --paper:#EDF0F7;--paper-deep:#E3E8F2;--card:#FFFFFF;--ink:#161D33;--ink-soft:#586079;--line:#D9DEEA;--line-soft:#E6EAF3;
+    --brand:#2639C9;--brand-deep:#1A2899;--brand-soft:#E8ECFC;
+    --expense:#C4352B;--expense-soft:#FBEAE8;
+    --income:#1B7552;--income-soft:#E2F2EA;
+    --marigold:#E3A008;--marigold-deep:#7A5200;--marigold-shine:#F5C542;--marigold-soft:#FFF3D1;
+    
+    /* accent* = สีของ "การ์ดตัวอย่าง" ที่กำลังปรับแต่ง เปลี่ยนตามธีมที่ผู้ใช้เลือก (ดู THEMES ใน JS) — คนละเรื่องกับสีของหน้าเว็บนี้เอง (brand/ink) โดยตั้งใจ ห้ามรวมเป็นตัวเดียวกัน */
     --accent:#D23283;--accent-soft:#FCE4EF;--accent-deep:#B0225F;--cream:#FBF3EC;
-    --radius:18px;--radius-sm:12px;
-    --shadow:0 1px 2px rgba(36,30,25,.05),0 10px 28px -14px rgba(36,30,25,.2);
-    --shadow-lift:0 4px 10px rgba(36,30,25,.08),0 22px 44px -20px rgba(36,30,25,.32);
+    --shadow:0 1px 0 rgba(22,29,51,.04);
+    --shadow-lift:0 10px 24px -12px rgba(22,29,51,.35);
+    --radius:12px;--radius-sm:8px;
     --ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
   }
   *{box-sizing:border-box}
-  ::selection{background:var(--gold-soft);color:var(--gold-deep)}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Thai",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+  ::selection{background:var(--brand-soft);color:var(--brand-deep)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E")}
   .app{max-width:480px;margin:auto;min-height:100vh;padding:0 0 40px;position:relative}
   .num{font-variant-numeric:tabular-nums}
-  .serif{font-family:"Noto Serif Thai","Noto Sans Thai",serif}
+  .serif{font-family:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif}
   .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased}
 
   /* ---- top bar ---- */
   .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:16px 18px 12px;background:linear-gradient(var(--paper) 70%,transparent)}
   .back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--ink);flex:none;transition:transform .14s var(--ease-spring),background .15s}
-  .back:active{transform:scale(.88);background:var(--gold-soft)}
-  .top h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.01em;font-family:"Noto Serif Thai",serif}
+  .back:active{transform:scale(.88);background:var(--brand-soft)}
+  .top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.01em;font-family:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif}
   .top p{margin:1px 0 0;font-size:11.5px;color:var(--ink-soft)}
 
   /* ---- preview stage ---- */
   .stage{padding:6px 18px 4px;display:flex;flex-direction:column;align-items:center}
-  .stage-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+  .stage-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;display:flex;align-items:center;gap:7px}
   .stage-label::before,.stage-label::after{content:"";height:1px;width:22px;background:var(--line)}
   .phone{width:100%;max-width:300px;border-radius:26px;background:#111014;padding:9px;box-shadow:0 20px 46px -20px rgba(17,16,20,.55)}
   .phone-screen{border-radius:19px;background:#7B7481;background-image:linear-gradient(165deg,#8B8492 0%,#6F6876 100%);padding:16px 10px 14px;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end}
@@ -46,35 +50,35 @@
   .bubble{width:220px;margin-left:auto;margin-right:auto;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);font-size:12px;animation:pop .35s var(--ease-spring) both}
   @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.95)}}
   .bubble-body{padding:14px}
-  .bubble-title{font-size:13px;font-weight:800;color:#3A3540;margin:0 0 9px;display:flex;align-items:center;gap:5px}
-  .bubble-title .msym{font-size:14px;color:var(--sage)}
+  .bubble-title{font-size:13px;font-weight:700;color:#3A3540;margin:0 0 9px;display:flex;align-items:center;gap:5px}
+  .bubble-title .msym{font-size:14px;color:#4B6A58}
   .tagrow{display:flex;gap:6px;margin-bottom:9px}
-  .tag{border-radius:8px;padding:3px 8px;font-size:9.5px;font-weight:800;color:#fff}
+  .tag{border-radius:8px;padding:3px 8px;font-size:9.5px;font-weight:700;color:#fff}
   .tag.soft{color:var(--tag-accent,#D23283);background:var(--tag-accent-soft,#FCE4EF)}
   .bubble-desc{font-size:12.5px;font-weight:700;color:#3A3540;margin:0 0 2px}
   .bubble-author{font-size:9.5px;color:#9B94A0;margin:0 0 8px}
   .bubble-sep{height:1px;background:#EFE3D8;margin:8px 0}
   .bubble-amt-label{font-size:9px;color:#9B94A0;margin:8px 0 1px}
-  .bubble-amt{font-size:19px;font-weight:800;margin:0}
+  .bubble-amt{font-size:19px;font-weight:700;margin:0}
   .bubble-budget-label{display:flex;justify-content:space-between;font-size:9px;color:#9B94A0;margin-bottom:4px}
   .bubble-budget-track{height:5px;border-radius:99px;background:#F1E7DC;overflow:hidden}
   .bubble-budget-fill{height:100%;border-radius:99px;transition:width .5s var(--ease),background .2s}
   .bubble-over{font-size:8.5px;margin-top:4px;font-weight:700}
   .bubble-footer{display:flex;gap:6px;padding:9px}
-  .bubble-btn{flex:1;text-align:center;font-size:10.5px;font-weight:800;padding:7px 0;border-radius:8px;transition:transform .12s var(--ease-spring)}
+  .bubble-btn{flex:1;text-align:center;font-size:10.5px;font-weight:700;padding:7px 0;border-radius:8px;transition:transform .12s var(--ease-spring)}
   .bubble-btn:active{transform:scale(.94)}
 
   /* ---- sections ---- */
   .section{padding:22px 18px 0}
-  .section-title{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 4px 9px}
+  .section-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 4px 9px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 
   /* toggles */
   .opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;transition:background .15s}
-  .opt:active{background:var(--gold-soft)}
+  .opt:active{background:var(--brand-soft)}
   .opt+.opt{border-top:1px dashed var(--line-soft)}
   .opt-text{display:flex;align-items:flex-start;gap:11px}
-  .opt-icon{width:32px;height:32px;border-radius:10px;background:var(--gold-soft);color:var(--gold-deep);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .opt-icon{width:32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand-deep);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
   .opt-text strong{display:block;font-size:13.5px;font-weight:700}
   .opt-text span{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.4}
   .toggle{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none;border:0;padding:0;transition:background .22s var(--ease)}
@@ -96,16 +100,16 @@
 
   /* save bar */
   .savebar{position:sticky;bottom:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%)}
-  .save-btn{width:100%;border:0;border-radius:var(--radius-sm);padding:15px;font-size:14.5px;font-weight:800;color:#fff;background:var(--accent);box-shadow:0 10px 22px -10px color-mix(in srgb, var(--accent) 70%, transparent);transition:transform .14s var(--ease-spring),opacity .15s,box-shadow .14s}
+  .save-btn{width:100%;border:0;border-radius:var(--radius-sm);padding:15px;font-size:14.5px;font-weight:700;color:#fff;background:var(--accent);box-shadow:0 10px 22px -10px color-mix(in srgb, var(--accent) 70%, transparent);transition:transform .14s var(--ease-spring),opacity .15s,box-shadow .14s}
   .save-btn:active{transform:scale(.97)}
   .save-btn:disabled{opacity:.55;box-shadow:none}
-  .save-btn.saved{background:linear-gradient(155deg,var(--sage),#33493C)}
+  .save-btn.saved{background:var(--income)}
 
-  .notice{margin:14px 18px 0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--gold-soft);color:var(--gold-deep);font-size:12.5px;line-height:1.55}
-  .notice.error{background:#FBEAEA;color:#7A2B3D}
+  .notice{margin:14px 18px 0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--brand-soft);color:var(--brand-deep);font-size:12.5px;line-height:1.55}
+  .notice.error{background:var(--expense-soft);color:var(--expense)}
 
   .hidden{display:none!important}
-  .skel{background:linear-gradient(100deg,var(--line-soft) 30%,#faf6ef 50%,var(--line-soft) 70%);background-size:200% 100%;animation:shimmer 1.3s ease infinite;border-radius:8px}
+  .skel{background:linear-gradient(100deg,var(--line-soft) 30%,#F6F8FC 50%,var(--line-soft) 70%);background-size:200% 100%;animation:shimmer 1.3s ease infinite;border-radius:8px}
   @keyframes shimmer{to{background-position:-200% 0}}
 
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px) scale(.96);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease);z-index:20}
@@ -117,6 +121,20 @@
   @keyframes row-in{from{opacity:0;transform:translateY(5px)}}
 
   @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+  /* ============ Design layer v2 — "บิลเล่ม" ============
+     --accent* ยังเป็นสีของ "การ์ดตัวอย่าง" ตามธีมที่ผู้ใช้เลือก (ไม่ใช่สีของหน้าเว็บ) จึงไม่แตะ */
+  body{background-image:none;line-height:1.55}
+  .back{border-radius:10px}
+  .stage-label,.section-title{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink-soft);font-weight:600}
+  .stage-label::before,.stage-label::after{width:18px}
+  .panel{box-shadow:none}
+  .opt-icon{border-radius:8px}
+  .opt-text span{font-size:12px}
+  .save-btn{box-shadow:none}
+  .swatch-dot{box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+  .stagger{animation:none}
+  button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -261,15 +279,15 @@
       <div class="bubble" style="width:230px">
         <div class="bubble-body" style="background:${th.cream}">
           <div style="display:flex;align-items:center;gap:8px">
-            <div style="width:26px;height:26px;border-radius:50%;background:${th.accent};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800">จ</div>
-            <div><p style="margin:0;font-size:12.5px;font-weight:800;color:#3A3540">แดชบอร์ด</p><p style="margin:0;font-size:8.5px;color:#9B94A0">ของคุณเดือนนี้</p></div>
+            <div style="width:26px;height:26px;border-radius:50%;background:${th.accent};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700">จ</div>
+            <div><p style="margin:0;font-size:12.5px;font-weight:700;color:#3A3540">แดชบอร์ด</p><p style="margin:0;font-size:8.5px;color:#9B94A0">ของคุณเดือนนี้</p></div>
           </div>
           <div class="bubble-sep" style="margin-top:10px"></div>
           ${state.dashboardShowSummary ? `
           <div style="display:flex;margin-top:10px">
-            <div style="flex:1"><p style="margin:0;font-size:8px;color:#9B94A0">รายรับ</p><p class="num" style="margin:2px 0 0;font-size:11.5px;font-weight:800;color:#4B7A63">${money(SAMPLE_DASHBOARD.income)}</p></div>
-            <div style="flex:1;text-align:center"><p style="margin:0;font-size:8px;color:#9B94A0">รายจ่าย</p><p class="num" style="margin:2px 0 0;font-size:11.5px;font-weight:800;color:${th.accent}">${money(SAMPLE_DASHBOARD.expense)}</p></div>
-            <div style="flex:1;text-align:right"><p style="margin:0;font-size:8px;color:#9B94A0">คงเหลือ</p><p class="num" style="margin:2px 0 0;font-size:11.5px;font-weight:800;color:#3A3540">${money(balance)}</p></div>
+            <div style="flex:1"><p style="margin:0;font-size:8px;color:#9B94A0">รายรับ</p><p class="num" style="margin:2px 0 0;font-size:11.5px;font-weight:700;color:#4B7A63">${money(SAMPLE_DASHBOARD.income)}</p></div>
+            <div style="flex:1;text-align:center"><p style="margin:0;font-size:8px;color:#9B94A0">รายจ่าย</p><p class="num" style="margin:2px 0 0;font-size:11.5px;font-weight:700;color:${th.accent}">${money(SAMPLE_DASHBOARD.expense)}</p></div>
+            <div style="flex:1;text-align:right"><p style="margin:0;font-size:8px;color:#9B94A0">คงเหลือ</p><p class="num" style="margin:2px 0 0;font-size:11.5px;font-weight:700;color:#3A3540">${money(balance)}</p></div>
           </div>` : ''}
           ${state.dashboardShowRatioBar ? `
           <div style="height:5px;border-radius:3px;background:#F1E7DC;margin-top:9px;overflow:hidden;display:flex">
@@ -490,5 +508,3 @@
 </script>
 </body>
 </html>
-
-
