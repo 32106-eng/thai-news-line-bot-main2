@@ -1234,22 +1234,38 @@ app.get("/health", (_req, res) => res.json({ ok: true, app: "pa-nuan" }));
 function adInterstitial({ nextUrl, waitSeconds }) {
   return String.raw`<!doctype html>
 <html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>กำลังเข้าสู่แดชบอร์ด | ยายจันทร์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f0e12;color:#fff;font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;min-height:100vh;display:flex;flex-direction:column}
-.wrap{max-width:440px;margin:0 auto;width:100%;min-height:100vh;display:flex;flex-direction:column}
-.top{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;color:#a09aa8;font-size:13px}
-.ad-slot{flex:1;margin:0 16px;border-radius:16px;background:linear-gradient(135deg,#25202c,#1a1720);border:1px dashed #43394f;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:320px}
-.ad-slot b{font-size:15px;color:#c9a0d8}.ad-slot span{font-size:12px;color:#6f6878}
-.timer{text-align:center;padding:18px 20px 8px;font-size:13px;color:#a09aa8}
-.actions{padding:16px 20px 28px;display:flex;flex-direction:column;gap:10px}
-button{border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:15px}
-.skip{background:#2a2531;color:#5f5769}.skip.ready{background:#3a3244;color:#fff}
-.premium{background:linear-gradient(135deg,#D23283,#C79A46);color:#fff}
+:root{--paper:#F5F0E4;--card:#FFFDFA;--ink:#241E19;--ink-soft:#6F6456;--line:#E1D8C6;--wine:#7A2B3D;--wine-deep:#4E1A26;--gold:#A87C2E;--gold-deep:#7A5A1E;--gold-shine:#E4C170;--gold-soft:#F6ECD3;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Thai",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.wrap{max-width:440px;margin:0 auto;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.top{padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.brandmark{display:flex;align-items:center;gap:10px;font:800 18px "Noto Serif Thai",serif;color:var(--ink)}
+.seal{width:36px;height:36px;display:grid;place-items:center;color:#fff;font:800 17px "Noto Serif Thai",serif;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,#8c3549,#7A2B3D 55%,#4E1A26 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 2px rgba(255,255,255,.18),0 3px 8px -2px rgba(122,43,61,.5)}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--gold-soft);color:var(--gold-deep)}
+.ad-slot{flex:1;margin:0 16px;border-radius:17px;background:var(--card);border:1.5px dashed var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:320px;padding:24px;text-align:center}
+.ad-slot b{font:800 16px "Noto Serif Thai",serif;color:var(--wine)}
+.ad-slot span{font-size:13px;color:var(--ink-soft)}
+.timer{text-align:center;padding:18px 20px 10px;font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.progress{margin:0 20px;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-shine));transform-origin:left;animation:fill ${waitSeconds}s linear both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.actions{padding:18px 20px 28px;display:flex;flex-direction:column;gap:10px}
+button{border:0;border-radius:11px;padding:13px 14px;min-height:48px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.34,1.56,.64,1)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.skip{background:var(--card);color:var(--ink-soft);border:1px solid var(--line)}
+.skip.ready{background:var(--ink);color:#fff;border-color:var(--ink)}
+.premium{color:#fff;background:linear-gradient(155deg,var(--wine) 0%,var(--wine-deep) 100%);box-shadow:0 3px 10px -3px rgba(122,43,61,.55),inset 0 -3px 0 var(--gold-shine)}
 </style><body><div class="wrap">
-<div class="top"><span>ยายจันทร์ 📒</span><span>โฆษณา</span></div>
+<div class="top"><span class="brandmark"><i class="seal">จ</i>ยายจันทร์</span><span class="tag">โฆษณา</span></div>
 <div class="ad-slot" id="adSlot"><b>พื้นที่โฆษณา</b><span>ตรงนี้จะแสดงโฆษณาจริงเมื่อเปิดใช้งาน</span></div>
 <!-- TODO: ใส่สคริปต์ ad network จริงตรงนี้ (เช่น Google AdSense/Adsterra rewarded unit) แล้วยิง event ตอนดูจบไปแทนที่ setTimeout ด้านล่าง -->
 <div class="timer" id="timer">รอ ${waitSeconds} วินาที เพื่อข้ามโฆษณา…</div>
+<div class="progress" aria-hidden="true"><i></i></div>
 <div class="actions">
 <button class="skip" id="skipBtn" disabled>ข้ามโฆษณา</button>
 <button class="premium" id="premiumBtn">สมัคร Premium เพื่อข้ามโฆษณาตลอดไป</button>
@@ -1302,9 +1318,19 @@ app.get("/liff-redirect", (req, res) => {
   const page = String(req.query.page ?? "").slice(0, 40);
   res.type("html").send(`<!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>กำลังเปิด...</title></head>
-<body style="font-family: sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; background:#FBF6EF; color:#3A3540;">
-<div>กำลังเปิดแดชบอร์ด…</div>
+<title>กำลังเปิด...</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#F5F0E4;color:#241E19;font-family:"Noto Sans Thai",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.seal{width:52px;height:52px;font-size:24px;display:grid;place-items:center;color:#fff;font:800 24px "Noto Serif Thai",serif;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,#8c3549,#7A2B3D 55%,#4E1A26 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 2px rgba(255,255,255,.18),0 3px 8px -2px rgba(122,43,61,.5);animation:turn 1.6s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.seal{animation:none}}
+</style></head>
+<body>
+<div class="seal" aria-hidden="true">จ</div>
+<div role="status">กำลังเปิดแดชบอร์ด…</div>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 (async () => {
@@ -2133,4 +2159,3 @@ app.post("/webhook", express.raw({ type: "application/json" }), async (req, res)
   }
 });
 app.listen(Number(process.env.PORT ?? 3000), () => console.log(`Ta Phin listening on ${process.env.PORT ?? 3000}`));
-
