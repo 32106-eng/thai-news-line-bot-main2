@@ -292,6 +292,29 @@ h1,h2,h3,.view-title{text-wrap:balance}
 .pill,
 .section-label{font-size:12px}
 /* ===== end polish layer ===== */
+/* ===== signature layer (รอบ 2) — ลบบล็อกนี้ทั้งก้อนเพื่อย้อนกลับ ===== */
+:root{--cloth:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);--foil:linear-gradient(180deg,#FFF3C9 0%,#E4C170 55%,#C9A24E 100%)}
+/* ตัวเลขทองปั๊มนูน (foil) — ใช้ทั้งยอดคงเหลือและราคา */
+/* ปกสมุดบัญชี: ผ้าไวน์ทอลาย + กรอบทองสองชั้น + แสงทองวาบผ่าน 1 ครั้ง (จุดเด่นจุดเดียวของแอป) */
+.ledger-row.balance{
+  background-image:linear-gradient(105deg,transparent 40%,rgba(255,236,170,.3) 50%,transparent 60%),var(--cloth),linear-gradient(150deg,var(--wine) 0%,var(--wine-deep) 120%);
+  background-size:250% 100%,auto,auto,100% 130%;background-repeat:no-repeat,repeat,repeat,no-repeat;background-position:140% 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 0 1px rgba(228,193,112,.55);outline:1px solid rgba(228,193,112,.4);outline-offset:-6px;
+  padding-block:20px;animation:foil-sweep 1.7s .45s var(--ease) both}
+@keyframes foil-sweep{to{background-position:-60% 0,0 0,0 0,0 0}}
+.ledger-row.balance .v{font-size:30px;background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E4C170;filter:drop-shadow(0 1px 0 rgba(0,0,0,.28))}
+.pro-banner{background-image:var(--cloth),linear-gradient(150deg,var(--wine) 0%,var(--wine-deep) 120%)}
+/* โครงสมุดบัญชี: คอลัมน์ยอดเงินเรียงขวาเป็นแนวเดียวกัน */
+.row .amount{min-width:88px;text-align:right}
+/* ลำดับตัวอักษร: หัวเรื่องใหญ่ขึ้น หัวการ์ดเป็นเซอริฟ + ขีดทอง แทนตัวเทาจิ๋ว */
+.view-title{font-size:30px;line-height:1.3}
+.lead{font-size:14px}
+.panel h2{position:relative;padding-left:20px;text-transform:none;letter-spacing:0;font:800 16px/1.5 "Noto Serif Thai",serif;color:var(--ink)}
+.panel h2::before{content:"";position:absolute;left:0;top:50%;width:12px;height:2px;border-radius:99px;background:var(--gold-shine)}
+.fab{box-shadow:0 10px 24px -6px rgba(122,43,61,.6),inset 0 1px 1px rgba(255,255,255,.2),0 0 0 3px var(--paper),0 0 0 4.5px var(--gold-shine)}
+.sheet{border-top:2px solid var(--gold-shine)}
+.sheet-grip{background:var(--gold-shine)}
+/* ===== end signature layer ===== */
 </style>
 </head>
 <body>
