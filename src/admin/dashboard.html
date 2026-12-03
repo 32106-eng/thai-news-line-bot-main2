@@ -122,6 +122,11 @@
   }
   @media(pointer:coarse){button.approve,button.reject{min-height:44px}}
   @media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important}}
+/* ===== signature layer (รอบ 2) — ลบบล็อกนี้ทั้งก้อนเพื่อย้อนกลับ ===== */
+:root{--cloth:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);--foil:linear-gradient(180deg,#FFF3C9 0%,#E4C170 55%,#C9A24E 100%)}
+.card.pink{background-image:var(--cloth),linear-gradient(150deg,var(--wine) 0%,var(--wine-deep) 120%)}
+.card.pink .num{background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E4C170;filter:drop-shadow(0 1px 0 rgba(0,0,0,.28))}
+/* ===== end signature layer ===== */
 </style>
 </head>
 <body>
