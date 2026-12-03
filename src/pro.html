@@ -194,6 +194,21 @@ h1,h2,h3,.view-title{text-wrap:balance}
 .cmp-row .cmp-info span,
 .upload-box .up-sub{font-size:12px}
 /* ===== end polish layer ===== */
+/* ===== signature layer (รอบ 2) — ลบบล็อกนี้ทั้งก้อนเพื่อย้อนกลับ ===== */
+:root{--cloth:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);--foil:linear-gradient(180deg,#FFF3C9 0%,#E4C170 55%,#C9A24E 100%)}
+/* ตัวเลขทองปั๊มนูน (foil) — ใช้ทั้งยอดคงเหลือและราคา */
+/* หน้า Pro: บัตรสมาชิกใช้ผ้าไวน์+กรอบทองชุดเดียวกับปกสมุด ราคาเป็นทองปั๊มนูน */
+.slide,.price-card{background-image:var(--cloth),linear-gradient(155deg,var(--wine) 0%,var(--wine-deep) 100%)}
+.price-card{box-shadow:var(--shadow-lift),inset 0 0 0 1px rgba(228,193,112,.55);outline:1px solid rgba(228,193,112,.4);outline-offset:-7px}
+.price-amt{font-size:38px;background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E4C170;filter:drop-shadow(0 1px 0 rgba(0,0,0,.28))}
+/* หัวเรื่อง: เลิกเน้นสีทีละคำและป้ายตัวพิมพ์ใหญ่กางตัวอักษร (ไทยไม่มีตัวพิมพ์ใหญ่ และการกางตัวอักษรทำสระลอย) */
+.hero{padding-bottom:30px}
+.hero h1{font-size:30px;line-height:1.35;text-wrap:balance}
+.hero h1 em{color:inherit}
+.eyebrow{font-size:13px;letter-spacing:0;text-transform:none;font-weight:700}
+.section-title{font:800 16px/1.5 "Noto Serif Thai",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.price-box.selected{box-shadow:0 0 0 3px var(--gold-soft)}
+/* ===== end signature layer ===== */
 </style>
 </head>
 <body>
